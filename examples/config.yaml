@@ -1,0 +1,79 @@
+# PPT切页工具配置文件示例
+# 使用方法: 修改此文件，然后修改run.sh读取配置
+
+# 基础参数
+video:
+  # 输入视频文件路径
+  input: "input.mp4"
+  # 输出目录
+  output_dir: "out"
+
+# Scene检测参数 - 基于实际测试优化
+scene_detection:
+  # 场景变化阈值 (0-1, 默认0.05，敏感度较高)
+  # 推荐范围: 0.03-0.10，数值越小越敏感
+  threshold: 0.05
+  # 最小间隔秒数 (默认1.5，过滤连续变化)
+  # 推荐范围: 1.0-3.0，数值越大过滤越严格
+  min_gap: 1.5
+  # 截图偏移秒数 (默认0.3，避开转场动画)
+  # 推荐范围: 0.2-0.8，数值越大越能避开转场
+  offset: 0.3
+
+# 输出参数
+output:
+  # 图片格式: png 或 jpg
+  image_format: "png"
+  # 图片质量 (仅jpg有效, 1-31, 越小越好)
+  quality: 2
+  # 输出分辨率 (可选, 原视频分辨率)
+  # width: 1920
+  # height: 1080
+
+# 高级参数
+advanced:
+  # 是否强制包含第一页 (0秒)
+  force_first_page: true
+  # 是否保存FFmpeg原始日志
+  save_raw_log: true
+  # 是否显示进度条
+  show_progress: true
+  # 并行处理线程数 (目前仅单线程)
+  threads: 1
+
+# 过滤规则
+filters:
+  # 最小切页间隔 (秒)
+  min_page_duration: 1.5
+  # 最大切页间隔 (秒, 0表示不限制)
+  max_page_duration: 0
+  # 过滤条件 (可扩展)
+  exclude:
+    # 排除时间范围: [[start, end], ...]
+    time_ranges: []
+    # 排除页面类型
+    page_types: []
+
+# OCR增强 (可选)
+ocr:
+  # 是否启用OCR
+  enabled: false
+  # OCR语言
+  language: "chi_sim+eng"
+  # OCR预处理
+  preprocess:
+    # 是否去噪
+    denoise: false
+    # 是否增强对比度
+    enhance_contrast: false
+    # 二值化阈值
+    threshold: 127
+
+# 报告生成
+report:
+  # 是否生成HTML报告
+  generate_html: false
+  # 是否生成JSON报告
+  generate_json: true
+  # 报告输出路径
+  output_path: "out/report.html"
